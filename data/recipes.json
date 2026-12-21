@@ -1,3 +1,67 @@
 {
-  "recipes": []
+  "recipes": [
+    {
+      "id": "make_wheel",
+      "inputs": [
+        "lens",
+        "pin"
+      ],
+      "result": "wheel",
+      "required": 6
+    },
+    {
+      "id": "make_crown",
+      "inputs": [
+        "bell",
+        "pin"
+      ],
+      "result": "crown",
+      "required": 8
+    },
+    {
+      "id": "make_kite",
+      "inputs": [
+        "sock",
+        "leaf"
+      ],
+      "result": "kite",
+      "required": 8
+    },
+    {
+      "id": "make_flask",
+      "inputs": [
+        "bell",
+        "leaf"
+      ],
+      "result": "flask",
+      "required": 10
+    },
+    {
+      "id": "make_needle",
+      "inputs": [
+        "wheel",
+        "kite"
+      ],
+      "result": "needle",
+      "required": 16
+    },
+    {
+      "id": "make_boots",
+      "inputs": [
+        "crown",
+        "flask"
+      ],
+      "result": "boots",
+      "required": 16
+    },
+    {
+      "id": "make_heart",
+      "inputs": [
+        "needle",
+        "boots"
+      ],
+      "result": "heart",
+      "required": 24
+    }
+  ]
 }

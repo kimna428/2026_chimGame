@@ -1,6 +1,7 @@
 extends RefCounted
 const DB = preload("res://scripts/services/data_db.gd")
-const DEFAULT := {"version":1,"license_level":1,"total_xp":0,"ranks":{},"first_results":[],"unlocks":[]}
+const Bag = preload("res://scripts/inventory/bag.gd")
+const DEFAULT := {"version":2,"license_level":1,"total_xp":0,"ranks":{},"first_results":[],"unlocks":[],"gear":[],"clears":[],"work":{}}
 var db: DB
 var path: String
 var status := ""
@@ -10,8 +11,22 @@ func _init(source: DB, location: String = "user://save.json") -> void:
 	db = source
 	path = location
 
+func fresh() -> Dictionary:
+	var data := DEFAULT.duplicate(true)
+	for key in db.balance.base_loot:
+		data.gear.append(Bag.piece(key))
+	return data
+
+func migrate(data: Dictionary) -> Dictionary:
+	if data.get("version")!=1 or data.size()!=6: return data
+	var updated := fresh()
+	for field in ["total_xp","license_level","ranks","first_results","unlocks"]:
+		if not data.has(field): return {}
+		updated[field] = data[field]
+	return updated
+
 func valid(data: Dictionary) -> bool:
-	if data.size()!=DEFAULT.size() or not DB.accepts(data.get("version"),"count") or data.version!=1:
+	if data.size()!=DEFAULT.size() or not DB.accepts(data.get("version"),"count") or data.version!=2:
 		return false
 	if not DB.accepts(data.get("total_xp"),"integer") or not DB.accepts(data.get("license_level"),"count"):
 		return false
@@ -31,7 +46,19 @@ func valid(data: Dictionary) -> bool:
 	for field in ["first_results","unlocks"]:
 		if not DB.accepts(data.get(field),"ids"): return false
 		for key in data[field]:
-			if key not in db.index.tools: return false
+			if key not in db.index.spells and key not in db.index.equipment: return false
+	if not DB.accepts(data.get("clears"),"ids") or not data.get("gear") is Array or not data.get("work") is Dictionary: return false
+	for id in data.clears:
+		if id not in db.index.stages: return false
+	for id in data.work:
+		if id not in db.index.recipes or not DB.accepts(data.work[id],"integer"): return false
+	for item in data.gear:
+		if not item is Dictionary or not item.get("id") is String or item.id not in db.index.equipment: return false
+		for axis in ["x","y"]:
+			if not DB.accepts(item.get(axis),"integer") and item.get(axis)!=-1: return false
+			if item[axis]>=6: return false
+		if not DB.accepts(item.get("turn"),"integer") or item.turn>=4: return false
+	if not Bag.new(db,data).rebuild(): return false
 	return true
 
 func read_file(location: String) -> Dictionary:
@@ -46,8 +73,8 @@ func restore() -> Dictionary:
 	status = "새 프로필"
 	for location in [path,path+".bak"]:
 		if not FileAccess.file_exists(location): continue
-		var data := read_file(location)
-		if data.has("version") and data.version!=1:
+		var data := migrate(read_file(location))
+		if data.has("version") and data.version!=1 and data.version!=2:
 			status = "지원하지 않는 저장 버전"
 			blocked = true
 			return {}
@@ -60,7 +87,7 @@ func restore() -> Dictionary:
 		status = "저장 파일 손상"
 		# 다음 후보가 유효하면 복구 쓰기를 허용한다.
 		if location==path and FileAccess.file_exists(path+".bak"): blocked = false
-	return {} if blocked else DEFAULT.duplicate(true)
+	return {} if blocked else fresh()
 
 func write(data: Dictionary) -> bool:
 	if blocked or not valid(data): return false
@@ -70,8 +97,8 @@ func write(data: Dictionary) -> bool:
 	file.store_string(JSON.stringify(data))
 	file.close()
 	if not valid(read_file(temp)): return false
-	var old := read_file(path)
-	if old.has("version") and old.version!=1: return false
+	var old := migrate(read_file(path))
+	if old.has("version") and old.version!=1 and old.version!=2: return false
 	if valid(old):
 		if DirAccess.copy_absolute(path,path+".bak.tmp")!=OK: return false
 		if DirAccess.rename_absolute(path+".bak.tmp",path+".bak")!=OK: return false

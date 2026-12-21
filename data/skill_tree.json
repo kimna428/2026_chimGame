@@ -6,6 +6,237 @@
       "requires": [],
       "stat": "physical_attack",
       "step": 2,
+      "max_rank": 10,
+      "milestone": {
+        "stat": "max_hp",
+        "amount": 4,
+        "every": 3
+      }
+    },
+    {
+      "id": "vigor",
+      "branch": "strength",
+      "requires": [
+        "force"
+      ],
+      "stat": "max_hp",
+      "step": 8,
+      "max_rank": 10,
+      "milestone": {
+        "stat": "hp_regen",
+        "amount": 0.1,
+        "every": 2
+      }
+    },
+    {
+      "id": "rest",
+      "branch": "strength",
+      "requires": [
+        "force"
+      ],
+      "stat": "hp_regen",
+      "step": 0.25,
+      "max_rank": 10,
+      "milestone": {
+        "stat": "defense",
+        "amount": 0.02,
+        "every": 4
+      }
+    },
+    {
+      "id": "reserve",
+      "branch": "strength",
+      "requires": [
+        "vigor"
+      ],
+      "stat": "extra_charges",
+      "step": 1,
+      "max_rank": 3
+    },
+    {
+      "id": "guard",
+      "branch": "strength",
+      "requires": [
+        "vigor"
+      ],
+      "stat": "defense",
+      "step": 0.025,
+      "max_rank": 10
+    },
+    {
+      "id": "endure",
+      "branch": "strength",
+      "requires": [
+        "rest"
+      ],
+      "stat": "duration",
+      "step": 0.05,
+      "max_rank": 10
+    },
+    {
+      "id": "spark",
+      "branch": "magic",
+      "requires": [],
+      "stat": "magic_attack",
+      "step": 2,
+      "max_rank": 10,
+      "milestone": {
+        "stat": "max_mana",
+        "amount": 3,
+        "every": 3
+      }
+    },
+    {
+      "id": "focus",
+      "branch": "magic",
+      "requires": [
+        "spark"
+      ],
+      "stat": "max_mana",
+      "step": 6,
+      "max_rank": 10,
+      "milestone": {
+        "stat": "mana_regen",
+        "amount": 0.25,
+        "every": 2
+      }
+    },
+    {
+      "id": "breathe",
+      "branch": "magic",
+      "requires": [
+        "spark"
+      ],
+      "stat": "mana_regen",
+      "step": 0.5,
+      "max_rank": 10,
+      "milestone": {
+        "stat": "cost_reduction",
+        "amount": 0.02,
+        "every": 4
+      }
+    },
+    {
+      "id": "thrift",
+      "branch": "magic",
+      "requires": [
+        "focus"
+      ],
+      "stat": "cost_reduction",
+      "step": 0.03,
+      "max_rank": 10
+    },
+    {
+      "id": "supply",
+      "branch": "magic",
+      "requires": [
+        "focus"
+      ],
+      "stat": "initial_xp",
+      "step": 1,
+      "max_rank": 10
+    },
+    {
+      "id": "refresh",
+      "branch": "magic",
+      "requires": [
+        "breathe"
+      ],
+      "stat": "cooldown_reduction",
+      "step": 0.025,
+      "max_rank": 10
+    },
+    {
+      "id": "stride",
+      "branch": "dexterity",
+      "requires": [],
+      "stat": "move_speed",
+      "step": 5,
+      "max_rank": 10,
+      "milestone": {
+        "stat": "xp_gain",
+        "amount": 0.025,
+        "every": 3
+      }
+    },
+    {
+      "id": "study",
+      "branch": "dexterity",
+      "requires": [
+        "stride"
+      ],
+      "stat": "xp_gain",
+      "step": 0.05,
+      "max_rank": 10
+    },
+    {
+      "id": "haste",
+      "branch": "dexterity",
+      "requires": [
+        "stride"
+      ],
+      "stat": "haste",
+      "step": 0.03,
+      "max_rank": 10,
+      "milestone": {
+        "stat": "move_speed",
+        "amount": 3,
+        "every": 3
+      }
+    },
+    {
+      "id": "veto",
+      "branch": "dexterity",
+      "requires": [
+        "study"
+      ],
+      "stat": "banish",
+      "step": 1,
+      "max_rank": 4,
+      "milestone": {
+        "stat": "rerolls",
+        "amount": 1,
+        "every": 2
+      }
+    },
+    {
+      "id": "charm",
+      "branch": "dexterity",
+      "requires": [
+        "study"
+      ],
+      "stat": "enchant",
+      "step": 1,
+      "max_rank": 4
+    },
+    {
+      "id": "luck",
+      "branch": "dexterity",
+      "requires": [
+        "haste"
+      ],
+      "stat": "luck",
+      "step": 0.05,
+      "max_rank": 10
+    },
+    {
+      "id": "aim",
+      "branch": "dexterity",
+      "requires": [
+        "haste"
+      ],
+      "stat": "crit_chance",
+      "step": 0.025,
+      "max_rank": 10
+    },
+    {
+      "id": "impact",
+      "branch": "dexterity",
+      "requires": [
+        "veto"
+      ],
+      "stat": "crit_multiplier",
+      "step": 0.1,
       "max_rank": 10
     }
   ]

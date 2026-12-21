@@ -1,30 +1,40 @@
 # 2026_chimGame
 
-가방의 도구 배치로 자동 공격과 수동 스킬을 조율하는 2D 탑다운 생존 로그라이트. 현재 Phase 1 기반 구현 단계다.
+도구 6칸을 배치해 자동 공격과 수동 스킬을 조합하는 2D 탑다운 생존 로그라이트다. 한 런은 한 스테이지다. 현재 13개 도구, 8개 조합식, 3개 스테이지와 20개 영구 성장 노드가 있다.
 
-## 개발 및 실행
+## 바로 실행하기
 
-macOS Apple Silicon과 VS Code를 기준으로 Godot 4.x 표준판과 정적 타입 GDScript를 사용한다. Compatibility, 1280×720, canvas_items, expand를 적용했다. 목표 환경은 macOS, Windows, Android, iOS, Web이다.
-
-프로젝트 루트에서 아래 명령으로 버전 확인과 실행이 가능하다. Godot에서 project.godot를 가져온 뒤 F5로 실행해도 된다.
+Godot 4.8에서 루트의 [project.godot](project.godot)를 가져와 F5를 누른다. 현재 Mac에서는 프로젝트 루트에서 아래 명령으로도 실행할 수 있다.
 
 ```sh
-~/Downloads/Godot.app/Contents/MacOS/Godot --version
 ~/Downloads/Godot.app/Contents/MacOS/Godot --path .
 ```
 
-## 예정 조작
-
-PC는 WASD 또는 방향키로 이동하고 마우스로 조준한다. 우클릭과 숫자키로 스킬을 쓴다. 모바일은 왼쪽 스틱과 오른쪽 스킬 버튼을 동시에 쓴다. 가방에서는 드래그하거나 두 칸을 차례로 선택한다.
-
-[원안](SPEC.md) · [게임 규칙](docs/GAME_DESIGN.md) · [구조](docs/ARCHITECTURE.md) · [데이터](docs/DATA_SCHEMA.md) · [계획](docs/ROADMAP.md) · [진행](docs/PROGRESS.md) · [결정 기록](docs/DECISIONS.md)
-
-## Phase 1 확인
-
-출격 준비실에서 저장 후 다시 읽기를 누르면 프로필을 검증한다. 능력치 테스트에서 송곳추를 강화하고 런 초기화로 1레벨 복귀를 확인한다. macOS 저장 위치는 ~/Library/Application Support/2026_chimGame/save.json이다.
-
-자동 검사는 별도의 임시 프로필을 쓴다.
+로컬 빌드가 있다면 Finder에서 `build/macos/ChimGame.app`을 열어도 된다. Web은 프로젝트 루트에서 다음 명령을 실행하고 [로컬 게임](http://127.0.0.1:8080)을 연다. 서버 종료는 Ctrl+C다.
 
 ```sh
-~/Downloads/Godot.app/Contents/MacOS/Godot --path . --script res://tests/phase1.gd
+python3 -m http.server 8080 --bind 127.0.0.1 --directory build/web
 ```
+
+## 첫 번째 런
+
+1. 출격 준비실에서 연습 마당을 선택한다. **기본 출격**은 송곳추 하나로 시작한다. **도구 4종 실습**은 달무리, 빛줄기, 바람걸음을 추가한다. 둘 다 영구 보상을 지급한다.
+2. 칸을 끌거나 두 칸을 차례로 눌러 위치를 바꾼다. 민트색 선은 연결 효과, 금색 선은 조합 가능한 재료다. 실습에서 1번 송곳추와 4번 바람걸음으로 빛줄기를 조합해 볼 수 있다. 조합 미리보기 → 두 재료 조합 → 출격 순으로 확정한다.
+3. WASD 또는 방향키로 이동하고 마우스로 조준한다. 오른쪽 버튼은 첫 수동 스킬, 숫자 1~6은 가방을 행 순서로 읽은 수동 스킬 순번이다. 최초 실습 배치는 1이 광선, 2가 이동 방향 순간이동이다. 새 도구는 첫 쿨타임 후 발동한다.
+4. 터치는 왼쪽 스틱으로 이동하며 오른쪽 원을 탭해 자동 조준하거나 끌었다 놓아 방향을 지정한다. 순간이동은 마지막 이동 방향을 사용한다.
+5. 구슬을 모아 레벨업하면 전투가 멈춘다. 받을 칸을 탭하고 획득 카드를 고르거나 번호가 표시된 도구를 강화한다. **제외**는 그 도구를 이번 런의 추첨에서 즉시 빼고 다시 뽑는다. **추가 강화**는 카드의 레벨 보상을 한 단계 높인다. 적용 후 배치를 확인하고 **확정 후 계속**을 누른다.
+6. 마지막 적까지 처치하면 클리어한다. Esc 또는 오른쪽 위 나가기로 런을 끝낼 수 있다. 허브에서 자격증 포인트를 투자하거나 무료로 초기화한다.
+
+## 저장과 검사
+
+클리어, 희귀·영웅 최초 조합, 포인트 변경 시 자동 저장한다. macOS 경로는 `~/Library/Application Support/2026_chimGame/save.json`이며 정상 이전본은 `save.json.bak`에 둔다. 런 중간 재개와 플랫폼 간 동기화는 지원하지 않는다. Web 저장은 브라우저와 사이트 주소에 종속된다.
+
+```sh
+bash tests/check.sh
+```
+
+Godot 경로가 다르면 GODOT 환경 변수에 실행 파일을 지정한다. 검사는 임시 프로필을 쓴다. 개발 기준은 macOS Apple Silicon, GDScript, Compatibility, 1280×720, canvas_items, expand다.
+
+[원안](SPEC.md) · [플레이 규칙](docs/GAME_DESIGN.md) · [구조](docs/ARCHITECTURE.md) · [데이터](docs/DATA_SCHEMA.md) · [계획](docs/ROADMAP.md) · [진행과 검증](docs/PROGRESS.md) · [빌드](docs/BUILDS.md) · [설계 결정](docs/DECISIONS.md)
+
+글꼴은 고운돋움이며 [OFL 라이선스](assets/ui/OFL.txt)를 함께 배포한다.

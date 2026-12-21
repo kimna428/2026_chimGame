@@ -1,0 +1,32 @@
+{
+  "upgrades": [
+    {
+      "id": "power",
+      "step": 0.32
+    },
+    {
+      "id": "tempo",
+      "step": 0.22
+    },
+    {
+      "id": "echo",
+      "step": 0.19
+    },
+    {
+      "id": "fork",
+      "step": 1
+    },
+    {
+      "id": "surge",
+      "step": 1
+    },
+    {
+      "id": "focus",
+      "step": 0.4
+    },
+    {
+      "id": "renew",
+      "step": 5
+    }
+  ]
+}

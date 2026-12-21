@@ -1,27 +1,291 @@
 {
-  "tools": [
+  "spells": [
     {
       "id": "awl",
       "name_key": "tool.awl",
-      "sprite": "",
       "behavior": "thrust",
       "category": "passive_physical",
-      "rarity": "common",
-      "tags": [
-        "metal"
-      ],
       "cooldown": 1.2,
       "mana_cost": 0,
       "damage_ratio": 1,
       "level_step": 0.2,
-      "max_level": 5,
-      "connections": [
-        {
-          "type": "if_connected_to_tag",
-          "tag": "metal",
-          "stat": "damage_ratio",
-          "bonus": 0.25
-        }
+      "max_level": 10,
+      "variants": [
+        "power",
+        "tempo",
+        "echo"
+      ]
+    },
+    {
+      "id": "halo",
+      "name_key": "tool.halo",
+      "behavior": "ward",
+      "category": "passive_magic",
+      "cooldown": 7,
+      "mana_cost": 0,
+      "damage_ratio": 0,
+      "level_step": 0.2,
+      "max_level": 10,
+      "variants": [
+        "focus",
+        "tempo",
+        "renew"
+      ]
+    },
+    {
+      "id": "ray",
+      "name_key": "tool.ray",
+      "behavior": "beam",
+      "category": "active_magic",
+      "cooldown": 4,
+      "mana_cost": 15,
+      "damage_ratio": 2,
+      "level_step": 0.2,
+      "max_level": 10,
+      "variants": [
+        "power",
+        "tempo",
+        "fork"
+      ]
+    },
+    {
+      "id": "wind",
+      "name_key": "tool.wind",
+      "behavior": "blink",
+      "category": "active_magic",
+      "cooldown": 2,
+      "mana_cost": 8,
+      "damage_ratio": 0,
+      "level_step": 0.2,
+      "max_level": 10,
+      "variants": [
+        "focus",
+        "tempo",
+        "renew"
+      ]
+    },
+    {
+      "id": "ring",
+      "name_key": "tool.ring",
+      "behavior": "orbit",
+      "category": "passive_physical",
+      "cooldown": 3,
+      "mana_cost": 0,
+      "damage_ratio": 0.6,
+      "level_step": 0.13,
+      "max_level": 10,
+      "variants": [
+        "power",
+        "tempo",
+        "echo"
+      ]
+    },
+    {
+      "id": "thorn",
+      "name_key": "tool.thorn",
+      "behavior": "counter",
+      "category": "passive_physical",
+      "cooldown": 0.9,
+      "mana_cost": 0,
+      "damage_ratio": 1.8,
+      "level_step": 0.4,
+      "max_level": 10,
+      "variants": [
+        "power",
+        "tempo",
+        "echo"
+      ]
+    },
+    {
+      "id": "seed",
+      "name_key": "tool.seed",
+      "behavior": "trap",
+      "category": "passive_physical",
+      "cooldown": 1.65,
+      "mana_cost": 0,
+      "damage_ratio": 1.55,
+      "level_step": 0.34,
+      "max_level": 10,
+      "variants": [
+        "power",
+        "tempo",
+        "echo"
+      ]
+    },
+    {
+      "id": "hook",
+      "name_key": "tool.hook",
+      "behavior": "ambush",
+      "category": "active_physical",
+      "cooldown": 4,
+      "mana_cost": 0,
+      "damage_ratio": 4.5,
+      "level_step": 0.99,
+      "max_level": 10,
+      "variants": [
+        "power",
+        "tempo",
+        "echo"
+      ]
+    },
+    {
+      "id": "gale",
+      "name_key": "tool.gale",
+      "behavior": "gust",
+      "category": "passive_magic",
+      "cooldown": 3.4,
+      "mana_cost": 0,
+      "damage_ratio": 1.25,
+      "level_step": 0.28,
+      "max_level": 10,
+      "variants": [
+        "power",
+        "tempo",
+        "echo"
+      ]
+    },
+    {
+      "id": "arc",
+      "name_key": "tool.arc",
+      "behavior": "returning",
+      "category": "passive_magic",
+      "cooldown": 1.12,
+      "mana_cost": 0,
+      "damage_ratio": 1.05,
+      "level_step": 0.22,
+      "max_level": 10,
+      "variants": [
+        "power",
+        "tempo",
+        "fork"
+      ]
+    },
+    {
+      "id": "flare",
+      "name_key": "tool.flare",
+      "behavior": "comet",
+      "category": "passive_magic",
+      "cooldown": 2.3,
+      "mana_cost": 0,
+      "damage_ratio": 2.4,
+      "level_step": 0.53,
+      "max_level": 10,
+      "variants": [
+        "power",
+        "tempo",
+        "fork"
+      ]
+    },
+    {
+      "id": "sun",
+      "name_key": "tool.sun",
+      "behavior": "fan",
+      "category": "passive_magic",
+      "cooldown": 2.8,
+      "mana_cost": 0,
+      "damage_ratio": 0.9,
+      "level_step": 0.2,
+      "max_level": 10,
+      "variants": [
+        "power",
+        "tempo",
+        "echo"
+      ]
+    },
+    {
+      "id": "nova",
+      "name_key": "tool.nova",
+      "behavior": "mine",
+      "category": "active_magic",
+      "cooldown": 4,
+      "mana_cost": 18,
+      "damage_ratio": 6,
+      "level_step": 1.32,
+      "max_level": 10,
+      "variants": [
+        "power",
+        "tempo",
+        "echo"
+      ]
+    },
+    {
+      "id": "volt",
+      "name_key": "tool.volt",
+      "behavior": "chain",
+      "category": "passive_magic",
+      "cooldown": 1.55,
+      "mana_cost": 2,
+      "damage_ratio": 1,
+      "level_step": 0.14,
+      "max_level": 10,
+      "variants": [
+        "power",
+        "tempo",
+        "surge"
+      ]
+    },
+    {
+      "id": "bolt",
+      "name_key": "tool.bolt",
+      "behavior": "bolt",
+      "category": "passive_magic",
+      "cooldown": 0.51,
+      "mana_cost": 0,
+      "damage_ratio": 0.75,
+      "level_step": 0.14,
+      "max_level": 10,
+      "variants": [
+        "power",
+        "tempo",
+        "fork"
+      ]
+    },
+    {
+      "id": "blade",
+      "name_key": "tool.blade",
+      "behavior": "blade",
+      "category": "passive_magic",
+      "cooldown": 1.25,
+      "mana_cost": 0,
+      "damage_ratio": 1.7,
+      "level_step": 0.14,
+      "max_level": 10,
+      "variants": [
+        "power",
+        "tempo",
+        "echo"
+      ]
+    },
+    {
+      "id": "tide",
+      "name_key": "tool.tide",
+      "behavior": "tide",
+      "category": "passive_magic",
+      "cooldown": 3.5,
+      "mana_cost": 2,
+      "damage_ratio": 0.88,
+      "level_step": 0.14,
+      "max_level": 10,
+      "variants": [
+        "power",
+        "tempo",
+        "echo"
+      ]
+    },
+    {
+      "id": "loom",
+      "name_key": "tool.loom",
+      "behavior": "loom",
+      "category": "passive_magic",
+      "cooldown": 2.25,
+      "mana_cost": 0,
+      "damage_ratio": 1.5,
+      "level_step": 0.14,
+      "max_level": 10,
+      "variants": [
+        "power",
+        "tempo",
+        "echo"
       ]
     }
   ]

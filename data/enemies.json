@@ -3,9 +3,62 @@
     {
       "id": "mote",
       "hp": 10,
-      "speed": 60,
-      "damage": 2,
-      "xp": 1
+      "speed": 100,
+      "damage": 12,
+      "xp": 1,
+      "radius": 15,
+      "tint": "fc687d",
+      "mode": "chase"
+    },
+    {
+      "id": "dart",
+      "hp": 16,
+      "speed": 155,
+      "damage": 9,
+      "xp": 2,
+      "radius": 12,
+      "tint": "ffb968",
+      "mode": "rush"
+    },
+    {
+      "id": "shell",
+      "hp": 54,
+      "speed": 62,
+      "damage": 18,
+      "xp": 3,
+      "radius": 23,
+      "tint": "b58de7",
+      "mode": "chase"
+    },
+    {
+      "id": "eye",
+      "hp": 24,
+      "speed": 87,
+      "damage": 12,
+      "xp": 2,
+      "radius": 17,
+      "tint": "64caff",
+      "mode": "shoot"
+    },
+    {
+      "id": "warden",
+      "hp": 340,
+      "speed": 88,
+      "damage": 18,
+      "xp": 10,
+      "radius": 38,
+      "tint": "ff9c58",
+      "mode": "boss"
+    },
+    {
+      "id": "eclipse",
+      "hp": 785,
+      "speed": 108,
+      "damage": 22,
+      "xp": 15,
+      "radius": 46,
+      "tint": "ff667e",
+      "mode": "boss"
     }
   ]
 }
