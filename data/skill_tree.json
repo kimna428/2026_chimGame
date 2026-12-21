@@ -1,0 +1,12 @@
+{
+  "nodes": [
+    {
+      "id": "force",
+      "branch": "strength",
+      "requires": [],
+      "stat": "physical_attack",
+      "step": 2,
+      "max_rank": 10
+    }
+  ]
+}

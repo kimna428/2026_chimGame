@@ -1,0 +1,11 @@
+{
+  "enemies": [
+    {
+      "id": "mote",
+      "hp": 10,
+      "speed": 60,
+      "damage": 2,
+      "xp": 1
+    }
+  ]
+}

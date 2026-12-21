@@ -1,0 +1,15 @@
+{
+  "stages": [
+    {
+      "id": "yard",
+      "waves": [
+        {
+          "start": 0,
+          "enemy": "mote",
+          "count": 10,
+          "interval": 1
+        }
+      ]
+    }
+  ]
+}

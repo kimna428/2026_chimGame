@@ -1,0 +1,25 @@
+{
+  "physical_attack": 18,
+  "power_xp": [
+    5,
+    10
+  ],
+  "license_xp": [
+    100,
+    250
+  ],
+  "weights": [
+    80,
+    15,
+    4,
+    1,
+    0
+  ],
+  "point_cap": 170,
+  "min_interval": 0.1,
+  "reduction_cap": 0.8,
+  "max_hp": 100,
+  "max_mana": 60,
+  "magic_attack": 20,
+  "starter": "awl"
+}

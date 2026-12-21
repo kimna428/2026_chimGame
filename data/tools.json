@@ -1,0 +1,28 @@
+{
+  "tools": [
+    {
+      "id": "awl",
+      "name_key": "tool.awl",
+      "sprite": "",
+      "behavior": "thrust",
+      "category": "passive_physical",
+      "rarity": "common",
+      "tags": [
+        "metal"
+      ],
+      "cooldown": 1.2,
+      "mana_cost": 0,
+      "damage_ratio": 1,
+      "level_step": 0.2,
+      "max_level": 5,
+      "connections": [
+        {
+          "type": "if_connected_to_tag",
+          "tag": "metal",
+          "stat": "damage_ratio",
+          "bonus": 0.25
+        }
+      ]
+    }
+  ]
+}
